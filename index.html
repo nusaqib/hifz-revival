@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hifz Revival — Re-memorize the Qur'an</title>
+<meta name="description" content="A free tracker for everyone re-memorizing the Qur'an: daily sabaq/sabqi/manzil sessions, page-by-page progress map, streaks, and a worldwide community.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>📖</text></svg>">
+</head>
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <span class="brand">📖 <span data-i18n="app_name"></span></span>
+    <span class="spacer"></span>
+    <select id="langSel" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ur">اردو</option>
+      <option value="ar">العربية</option>
+    </select>
+    <span class="who" id="whoAmI"></span>
+    <button id="signOutBtn" style="display:none" data-i18n="signout"></button>
+  </div>
+
+  <!-- ═══════════ AUTH VIEW ═══════════ -->
+  <div id="authView" style="display:none">
+    <header class="hero">
+      <h1 data-i18n="app_name"></h1>
+      <div class="tagline" data-i18n="tagline"></div>
+      <div class="ayah" data-i18n="ayah"></div>
+    </header>
+    <div class="auth-card">
+      <h2 data-i18n="signin"></h2>
+      <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com">
+      <input type="password" id="authPass" autocomplete="current-password" placeholder="••••••••">
+      <div class="msg" id="authMsg"></div>
+      <div class="row">
+        <button class="btn" style="flex:1" id="signInBtn" data-i18n="signin"></button>
+        <button class="btn secondary" style="flex:1" id="signUpBtn" data-i18n="signup"></button>
+      </div>
+      <div class="auth-or" data-i18n="auth_or"></div>
+      <button class="btn secondary block" id="guestBtn" data-i18n="guest"></button>
+    </div>
+  </div>
+
+  <!-- ═══════════ APP VIEW ═══════════ -->
+  <div id="appView" style="display:none">
+    <header class="hero">
+      <div class="ayah" data-i18n="ayah"></div>
+    </header>
+    <div class="banner" id="guestBanner" style="display:none" data-i18n="guest_banner"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="today" data-i18n="tab_today"></button>
+      <button class="tab-btn" data-tab="progress" data-i18n="tab_progress"></button>
+      <button class="tab-btn" data-tab="community" data-i18n="tab_community"></button>
+      <button class="tab-btn" data-tab="plan" data-i18n="tab_plan"></button>
+    </div>
+
+    <!-- TODAY -->
+    <div class="tab active" id="tab-today">
+      <div class="stats" id="statsRow"></div>
+      <div class="card">
+        <h2 id="todayDate"></h2>
+        <div id="taskList"></div>
+        <div class="streak" id="streakLine"></div>
+      </div>
+      <div class="card" id="sessionCard"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="tab" id="tab-progress">
+      <div class="card">
+        <h2 data-i18n="p_overall"></h2>
+        <div class="progress-bar" id="mainBar"></div>
+        <div class="progress-caption" id="barCaption"></div>
+        <div class="legend">
+          <span class="l1" data-i18n="l_reviving"></span>
+          <span class="l2" data-i18n="l_memorized"></span>
+          <span class="l3" data-i18n="l_solid"></span>
+        </div>
+        <div class="controls">
+          <label><span data-i18n="p_pace"></span>
+            <select id="paceSel">
+              <option value="0.5" data-i18n="pace_half"></option>
+              <option value="1" data-i18n="pace_one"></option>
+              <option value="1.5" data-i18n="pace_15"></option>
+            </select>
+          </label>
+          <label><span data-i18n="p_mushaf"></span>
+            <select id="mushafSel">
+              <option value="548" data-i18n="m_16"></option>
+              <option value="604" data-i18n="m_15"></option>
+              <option value="custom" data-i18n="m_custom"></option>
+            </select>
+          </label>
+          <input type="number" id="customTotal" min="300" max="900" style="display:none;width:90px" placeholder="pages">
+          <button class="btn secondary" id="seedBtn" data-i18n="p_seed"></button>
+        </div>
+        <p class="note" data-i18n="p_note"></p>
+      </div>
+      <div id="juzList"></div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="tab" id="tab-community">
+      <div id="communityBody"></div>
+    </div>
+
+    <!-- PLAN -->
+    <div class="tab" id="tab-plan">
+      <div id="planBody"></div>
+    </div>
+  </div>
+
+  <footer>Hifz Revival — free &amp; open source. May Allah make it easy for you.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
